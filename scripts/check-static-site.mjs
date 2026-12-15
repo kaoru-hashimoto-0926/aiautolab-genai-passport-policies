@@ -96,7 +96,7 @@ const detailFacts = [
   ["fp1", "全450問"],
   ["fp2", "全420問"],
   ["fp3", "全300問"],
-  ["takken", "全943問"],
+  ["takken", "全940問"],
 ];
 for (const [slug, fact] of detailFacts) {
   const html = cache.get(path.join(root, "apps", slug, "index.html"));
@@ -109,7 +109,7 @@ for (const [slug, fact] of detailFacts) {
 }
 
 // LLMO・検索向けのファイル（llms.txt・robots.txt・sitemap.xml・トップの構造化データ）
-const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問", "全943問"];
+const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問", "全940問"];
 for (const name of ["llms.txt", "robots.txt", "sitemap.xml"]) {
   try {
     const text = await readFile(path.join(root, name), "utf8");
