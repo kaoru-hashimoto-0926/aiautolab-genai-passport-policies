@@ -73,6 +73,7 @@ const canonicalApps = [
   ["fp1", "FP1級"],
   ["fp2", "FP2級"],
   ["fp3", "FP3級"],
+  ["takken", "宅建士"],
   ["tableclock", "TableClock"],
   ["build-diary", "Build Diary"],
 ];
@@ -86,7 +87,7 @@ for (const [slug, name] of canonicalApps) {
   }
 }
 
-// アプリの紹介ページ（公開中の試験対策アプリ7本）: 問題数と構造化データがあるか
+// アプリの紹介ページ（公開中の試験対策アプリ8本）: 問題数と構造化データがあるか
 const detailFacts = [
   ["genai-passport", "全951問"],
   ["itpass", "全2,699問"],
@@ -95,6 +96,7 @@ const detailFacts = [
   ["fp1", "全450問"],
   ["fp2", "全420問"],
   ["fp3", "全300問"],
+  ["takken", "全943問"],
 ];
 for (const [slug, fact] of detailFacts) {
   const html = cache.get(path.join(root, "apps", slug, "index.html"));
@@ -107,7 +109,7 @@ for (const [slug, fact] of detailFacts) {
 }
 
 // LLMO・検索向けのファイル（llms.txt・robots.txt・sitemap.xml・トップの構造化データ）
-const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問"];
+const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問", "全943問"];
 for (const name of ["llms.txt", "robots.txt", "sitemap.xml"]) {
   try {
     const text = await readFile(path.join(root, name), "utf8");
