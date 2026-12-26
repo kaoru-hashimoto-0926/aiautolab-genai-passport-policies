@@ -85,14 +85,19 @@ export default function BuildDiaryTermsPage() {
             <ul>
               <li>有料機能の決済は Apple（App Store）または Google（Google Play）が行い、各ストアの規約が適用されます。</li>
               <li>
-                <strong>投げ銭</strong>: 都度課金の購入で、自動更新されません。何度でも購入でき、1 回の購入ごとに
-                更新チケットが付与されます（付与数はアプリ内に表示します）。更新チケットは端末の中だけに保存されるため、
-                アプリの削除、端末の変更・初期化等により失われ、復元できません。
+                <strong>チップ（投げ銭）</strong>: 開発者を応援するための都度課金の購入で、自動更新されません。何度でも購入できます。
+                購入によって機能やスキンが増えることはありません。
               </li>
               <li>
-                <strong>サブスクリプション（ライト・プロ等）</strong>: アプリ内に表示する期間ごとに自動で更新され、
-                各ストアのサブスクリプション設定からいつでも解約できます。解約は次回更新日の前日までに行ってください。
-                期間の途中で解約しても、日割りでの返金は行いません。価格・期間・内容は購入画面に表示します。
+                <strong>有料スキン</strong>: アプリの見た目を変えるスキンを 1 つずつ購入する買い切りで、自動更新されません。
+                アプリの再インストールや機種変更の後は、同じストアのアカウントで「購入を復元」を行うと再び使えます。
+                価格・内容は購入画面に表示します。
+              </li>
+              <li>
+                <strong>広告なしプラン（サブスクリプション）</strong>: 登録している間、広告を表示せず、手動更新の回数制限もなくなります。
+                アプリ内に表示する期間ごとに自動で更新され、各ストアのサブスクリプション設定からいつでも解約できます。
+                解約は次回更新日の前日までに行ってください。期間の途中で解約しても、日割りでの返金は行いません。
+                価格・期間・内容は購入画面に表示します。
               </li>
               <li>返金の可否および手続きは、各ストアの規定に従います。運営者が直接返金を行うことはありません。</li>
               <li>運営者は、有料機能の内容・価格を変更することがあります。価格の変更は、各ストアの規定に従って案内します。</li>
@@ -151,7 +156,7 @@ export default function BuildDiaryTermsPage() {
             </p>
             <ul>
               <li>この場合、利用者の情報を守るため、運営者のサーバーに保管している認証情報（Google のリフレッシュトークン等）を失効・削除することがあります。再開後は、Google の再接続が必要となる場合があります。</li>
-              <li>この停止は、サブスクリプションの有効期間中や、購入済みの更新チケットがある場合も行うことがあります。返金の可否は各ストアの規定に従います。</li>
+              <li>この停止は、サブスクリプションの有効期間中や、有料機能を購入済みの場合も行うことがあります。返金の可否は各ストアの規定に従います。</li>
               <li>停止・制限の事実と再開の見込みは、可能な範囲で本サービス内または本ウェブサイトでお知らせします。</li>
               <li>本条による停止・制限により利用者に生じた損害について、運営者は第11条に定める場合を除き責任を負いません。</li>
             </ul>
@@ -263,16 +268,21 @@ export default function BuildDiaryTermsPage() {
               <ul>
                 <li>Payments are processed by Apple (App Store) or Google (Google Play), and their terms apply.</li>
                 <li>
-                  <strong>Tips</strong> are one-time purchases and never renew automatically. You can buy them any number of
-                  times, and each purchase gives you refresh tickets (the number is shown in the App). Refresh tickets are stored
-                  only on your device, so they are lost and cannot be restored if you delete the App or change or reset your
-                  device.
+                  <strong>Tips</strong> are one-time purchases to support the developer and never renew automatically. You can buy
+                  them any number of times. Tips do not unlock features or skins.
                 </li>
                 <li>
-                  <strong>Subscriptions (such as Lite and Pro)</strong> renew automatically for each period shown in the App, and
-                  you can cancel at any time in your store&apos;s subscription settings. Please cancel at least one day before
-                  the next renewal date. No prorated refunds are given for cancellation during a period. Price, period and
-                  contents are shown on the purchase screen.
+                  <strong>Paid skins</strong>, which change how the App looks, are bought one at a time as one-time purchases and
+                  never renew automatically. After reinstalling the App or changing your device, you can get them back with
+                  &quot;Restore purchases&quot; using the same store account. Price and contents are shown on the purchase
+                  screen.
+                </li>
+                <li>
+                  <strong>Ad-free plan (subscription)</strong>: while you are subscribed, the App shows no ads and there is no
+                  limit on manual refreshes. It renews automatically for each period shown in the App, and you can cancel at any
+                  time in your store&apos;s subscription settings. Please cancel at least one day before the next renewal date.
+                  No prorated refunds are given for cancellation during a period. Price, period and contents are shown on the
+                  purchase screen.
                 </li>
                 <li>Refunds are subject to each store&apos;s rules. We do not issue refunds directly.</li>
                 <li>We may change the contents or prices of paid features. Price changes are notified according to each store&apos;s rules.</li>
@@ -338,8 +348,8 @@ export default function BuildDiaryTermsPage() {
                   Google refresh tokens). You may need to reconnect Google after the Service resumes.
                 </li>
                 <li>
-                  Such suspension may take place even during an active subscription period or while you hold purchased refresh
-                  tickets. Refunds are subject to each store&apos;s rules.
+                  Such suspension may take place even during an active subscription period or if you have
+                  purchased other paid features. Refunds are subject to each store&apos;s rules.
                 </li>
                 <li>Where possible, we will announce the suspension and expected resumption in the App or on this website.</li>
                 <li>Except as provided in Article 11, we are not liable for damage caused by suspension or restriction under this Article.</li>

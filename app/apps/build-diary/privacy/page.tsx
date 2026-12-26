@@ -258,8 +258,8 @@ export default function BuildDiaryPrivacyPage() {
                 広告のパーソナライズや広告 ID は、端末の設定から制限・リセットできます。
               </li>
               <li>
-                <strong>購入</strong>: 投げ銭やサブスクリプションなどアプリ内の購入は、Google Play または App Store が処理します。
-                運営者は支払い情報を受け取りません。投げ銭で受け取った更新チケットや、更新までの残り時間は端末の中だけで管理します。
+                <strong>購入</strong>: チップ・有料スキン・広告なしプラン（サブスクリプション）などアプリ内の購入は、Google Play または App Store が処理します。
+                運営者は支払い情報を受け取りません。購入済みのスキンと、残りの更新回数は端末の中だけで管理します。
               </li>
             </ul>
 
@@ -476,9 +476,9 @@ export default function BuildDiaryPrivacyPage() {
                   can limit ad personalization or reset your advertising ID in your device settings.
                 </li>
                 <li>
-                  <strong>Purchases</strong>: In-app purchases, including tips and subscriptions, are processed by Google Play or the
-                  App Store. We do not receive your payment information. Refresh tickets received from tips and the remaining time
-                  until the next refresh are managed only on your device.
+                  <strong>Purchases</strong>: In-app purchases, such as tips, paid skins and the ad-free plan (subscription), are
+                  processed by Google Play or the App Store. We do not receive your payment information. The skins you own and the number of refreshes you have left
+                  are managed only on your device.
                 </li>
               </ul>
 
