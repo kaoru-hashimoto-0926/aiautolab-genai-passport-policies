@@ -119,11 +119,11 @@ export default function BuildDiaryPrivacyPage() {
               </li>
               <li>
                 アプリの数字（ダウンロード数・売上・収益・ユーザー数）は利用者の端末に直接読み込み、端末の中だけに保存します。
-                運営者のサーバーに送ったり保存したりすることはありません（利用者が参加を選んだランキング機能で公開する数字を除きます。第 8 条）。
+                運営者のサーバーに送ったり保存したりすることはありません（利用者が参加を選んだランキング機能で使う数字を除きます。第 8 条）。
               </li>
               <li>
                 Google アカウントの接続のため、運営者のサーバーは、暗号化した Google のリフレッシュトークン、許可された権限、
-                Google アカウントのメールアドレスを保管します。それ以外の Google アカウントの情報はサーバーに保存しません。
+                Google アカウントのメールアドレスを保管します。ランキングに参加した場合（第 8 条）を除き、それ以外の Google のユーザーデータはサーバーに保存しません。
               </li>
               <li>利用者のデータを販売しません。Google のユーザーデータを広告に使わず、AI・機械学習モデルの学習にも使いません。</li>
             </ul>
@@ -137,7 +137,7 @@ export default function BuildDiaryPrivacyPage() {
             </p>
 
             <h2>3. Google のユーザーデータの利用目的</h2>
-            <p>Google のユーザーデータは、本アプリの中で利用者自身に数字を表示するためだけに使います。それ以外の目的には使いません。</p>
+            <p>Google のユーザーデータは、本アプリの中で利用者自身に数字を表示するためと、利用者が参加を選んだ場合にランキング機能（第 8 条）を提供するためだけに使います。それ以外の目的には使いません。</p>
 
             <h2>4. Google のユーザーデータの保存</h2>
             <ul>
@@ -150,14 +150,21 @@ export default function BuildDiaryPrivacyPage() {
                 （Google Cloud Run と Cloud Firestore、東京リージョン）が、Google Cloud Key Management Service で暗号化した
                 リフレッシュトークンを、許可された権限・メールアドレス・作成日時・最終利用日時と一緒に保管します。
                 サーバー上の記録は Firebase Authentication の匿名 ID に紐付き、氏名は分かりません。
-                リフレッシュトークンを復号できるのはトークンサーバーだけです。レポートのデータそのものはサーバーを通りません。
+                リフレッシュトークンを復号できるのはトークンサーバーだけです。レポートのファイルそのものはサーバーを通りません。
+                ランキングに参加した場合は、第 8 条の数字を、参加した利用者の端末がランキングのサーバーに送ります。
               </li>
             </ul>
 
             <h2>5. 第三者への提供</h2>
             <p>
-              Google のユーザーデータを販売・貸与・共有しません。法令に基づく場合を除き、第三者に提供しません。
-              暗号化したトークンの保管には、委託先として Google Cloud（Google LLC）を利用しています。
+              Google のユーザーデータを販売・貸与しません。次の場合を除き、第三者に提供しません。
+            </p>
+            <ul>
+              <li>利用者が同意してランキングに参加した場合に、第 8 条の情報をほかの参加者に表示するとき</li>
+              <li>法令に基づくとき</li>
+            </ul>
+            <p>
+              暗号化したトークンと、ランキングの情報の保管には、委託先として Google Cloud（Google LLC）を利用しています。
             </p>
 
             <h2>6. 保存期間と削除</h2>
@@ -165,12 +172,14 @@ export default function BuildDiaryPrivacyPage() {
               <li>
                 <strong>接続の解除</strong>: 本アプリの 設定 &gt; データソース &gt; Google から「接続を解除」を押すと、
                 Google に許可の取り消しを依頼し、サーバーのトークンを削除し、端末に保存した Google Play・AdMob・Firebase のデータを削除します。
+                ランキングに送った情報は、ランキングをやめると削除されます（第 8 条）。
               </li>
               <li>
                 <strong>自動削除</strong>: 180 日間使われなかった接続は、Google で取り消したうえでサーバーから削除します。
               </li>
               <li>
                 <strong>アンインストール</strong>: 端末のデータは削除されます。サーバーのトークンは 180 日後に削除されます。
+                ランキングに参加している場合は、アンインストールの前にランキングをやめてください。
                 <ExternalLink href="https://myaccount.google.com/connections">Google アカウントの接続管理（外部サイト）</ExternalLink>
                 からいつでも取り消せます。
               </li>
@@ -193,18 +202,33 @@ export default function BuildDiaryPrivacyPage() {
 
             <h2>8. ランキング機能（参加は任意）</h2>
             <p>
-              ランキングに参加した場合に限り、次の情報を運営者のサーバー（Google Cloud / Firebase）に送信・保存し、
-              ほかの利用者に公開します。参加しなければ、これらの情報は送信されません。
+              ランキングは、同じくらいの規模のアプリどうしでダウンロード数と伸び率を比べる機能です。参加は任意で、
+              本アプリの参加画面で、公開される内容を確かめてから参加します。参加しなければ、次の情報は送信されません。
             </p>
+            <p>参加した場合に、運営者のサーバー（Google Cloud / Firebase）に送信・保存し、ほかの参加者に公開する情報:</p>
             <ul>
               <li>ニックネーム</li>
-              <li>利用者がランキングに登録したアプリの名前と、そのダウンロード数・伸び率・ストアの評価</li>
-              <li>利用者が作成したコミュニティの名前・説明・公開設定（非公開コミュニティは招待コードを知っている利用者にだけ表示されます）</li>
+              <li>ランキングに登録したアプリの名前・紹介文・ストアへのリンク（ストアのアプリ ID）</li>
+              <li>
+                登録したアプリの週・月ごとのダウンロード数と伸び率、順位、リーグ名。Google Play のアプリの数字は、
+                Google の接続で読み取ったレポート（devstorage.read_only）から端末で計算します。App Store のアプリの数字は
+                App Store Connect のレポートから計算し、両方のストアに出しているアプリは合算します
+              </li>
             </ul>
             <p>
-              売上・広告収益の金額、ストアや Google の接続情報、ランキングに登録していないアプリの情報は、送信も公開もしません。
-              ランキングから退出すると、公開していた情報はランキングから削除されます。作成したコミュニティは作成者が削除できます。
-              不適切なニックネーム・コミュニティ名は、自動のチェックや運営者の判断により、表示しない、または削除することがあります。
+              登録したアプリの累計ダウンロード数は、リーグを決めるためにサーバーに送りますが、保存も公開もしません。
+              3 位以内に入った記録はサーバーに保存し、本人にだけ表示します。
+            </p>
+            <p>
+              売上・広告収益の金額、アナリティクスのデータ、Google アカウントのメールアドレス、ストアや Google の接続情報、
+              登録していないアプリの情報は、ランキングには送信も公開もしません。
+              ランキングの情報を広告に使ったり、販売したりすることはありません。
+            </p>
+            <p>
+              本アプリからいつでもランキングをやめられます。やめると、ニックネーム、登録したアプリ、記録と、
+              今の期間と 1 つ前の期間の成績をサーバーから削除します。それより前の期間の成績はだれにも表示されません。
+              その削除を希望する場合は <a href={`mailto:${contactEmail}`}>{contactEmail}</a> へご連絡ください。
+              不適切なニックネームや紹介文は、自動のチェックや運営者の判断により、表示しない、または削除することがあります。
             </p>
 
             <h2>9. その他の情報</h2>
@@ -212,7 +236,8 @@ export default function BuildDiaryPrivacyPage() {
               <li>
                 <strong>App Store Connect</strong>: API キー・キー ID・Issuer ID は端末（Keychain / Android Keystore）にだけ保存し、
                 Apple にだけ送ります。運営者のサーバーには送りません。App Store Connect から読み込む売上・ダウンロードのレポートと、
-                カスタマーレビュー（レビュー本文とレビュアーのニックネーム）は、端末に直接読み込んで表示するだけで、運営者のサーバーには送りません。
+                カスタマーレビュー（レビュー本文とレビュアーのニックネーム）は、端末に直接読み込んで表示するためのもので、
+                運営者のサーバーには送りません（ランキングに参加した場合の第 8 条の数字を除きます）。
               </li>
               <li>
                 <strong>アプリの確認と匿名 ID</strong>: 正規のアプリだけがトークンサーバーを使えるように、
@@ -272,7 +297,7 @@ export default function BuildDiaryPrivacyPage() {
                 </dd>
               </div>
             </dl>
-            <p className="updated">施行日・最終更新日: 2026年12月3日</p>
+            <p className="updated">施行日: 2026年12月3日　最終更新日: 2026年12月26日</p>
 
             {/* ---------------- English ---------------- */}
             <div className="legal-lang-divider" id="english" lang="en">
@@ -291,12 +316,13 @@ export default function BuildDiaryPrivacyPage() {
                 </li>
                 <li>
                   Your app metrics (downloads, sales, earnings, users) are downloaded directly to your device and stored only on
-                  your device. They are never sent to or stored on our servers, except the figures you choose to publish in
-                  Rankings (Section 8).
+                  your device. They are never sent to or stored on our servers, except the figures used for Rankings if you
+                  choose to join (Section 8).
                 </li>
                 <li>
                   To connect your Google account, our server keeps an encrypted Google refresh token, the permissions you granted
-                  and your Google account email address. Nothing else from your Google account is stored on our servers.
+                  and your Google account email address. Unless you join Rankings
+                  (Section 8), no other Google user data is stored on our servers.
                 </li>
                 <li>
                   We do not sell your data, do not use Google user data for advertising, and do not use it to train AI or
@@ -317,7 +343,10 @@ export default function BuildDiaryPrivacyPage() {
               </p>
 
               <h2>3. How we use Google user data</h2>
-              <p>Google user data is used only to show your own metrics to you inside the App. We do not use it for any other purpose.</p>
+              <p>
+                Google user data is used only to show your own metrics to you inside the App and, if you choose to join, to provide
+                the Rankings feature (Section 8). We do not use it for any other purpose.
+              </p>
 
               <h2>4. How Google user data is stored</h2>
               <ul>
@@ -330,16 +359,23 @@ export default function BuildDiaryPrivacyPage() {
                   server (Google Cloud Run and Cloud Firestore, Tokyo region) stores your Google refresh token encrypted with
                   Google Cloud Key Management Service, together with the granted scopes, your Google account email address, and
                   the times it was created and last used. The server is linked to an anonymous ID created by Firebase
-                  Authentication; it does not know your name. Only the token server can decrypt the refresh token. The report data
-                  itself never passes through our server.
+                  Authentication; it does not know your name. Only the token server can decrypt the refresh token. The report files
+                  themselves never pass through our server. If you join Rankings, your device sends the figures listed in
+                  Section 8 to our Rankings server.
                 </li>
               </ul>
 
               <h2>5. Sharing</h2>
               <p>
-                We do not sell, rent or share Google user data with anyone. We do not transfer it to third parties, except to the
-                extent required by law. Our server uses Google Cloud (Google LLC) as a service provider to store the encrypted
-                token.
+                We do not sell or rent Google user data. We do not share it with or transfer it to third parties, except:
+              </p>
+              <ul>
+                <li>with your consent, when you join Rankings: the information in Section 8 is shown to other participants</li>
+                <li>to the extent required by law</li>
+              </ul>
+              <p>
+                Our servers use Google Cloud (Google LLC) as a service provider to store the encrypted token and the Rankings
+                information.
               </p>
 
               <h2>6. Retention and deletion</h2>
@@ -347,7 +383,7 @@ export default function BuildDiaryPrivacyPage() {
                 <li>
                   <strong>Disconnect</strong>: In the App, go to Settings &gt; Data sources &gt; Google and tap Disconnect. The
                   App asks Google to revoke the permission, deletes the token from our server, and deletes the Google Play, AdMob
-                  and Firebase data stored on your device.
+                  and Firebase data stored on your device. Information sent to Rankings is deleted when you leave Rankings (Section 8).
                 </li>
                 <li>
                   <strong>Automatic deletion</strong>: If a connection is not used for 180 days, we revoke it with Google and
@@ -355,7 +391,7 @@ export default function BuildDiaryPrivacyPage() {
                 </li>
                 <li>
                   <strong>Uninstalling</strong> the App deletes the data stored on your device. The token on our server is then
-                  deleted after 180 days, or you can revoke access at any time at{" "}
+                  deleted after 180 days. If you joined Rankings, leave Rankings before uninstalling. You can also revoke access at any time at{" "}
                   <ExternalLink href="https://myaccount.google.com/connections">myaccount.google.com/connections</ExternalLink>.
                 </li>
                 <li>
@@ -378,22 +414,38 @@ export default function BuildDiaryPrivacyPage() {
 
               <h2>8. Rankings (optional)</h2>
               <p>
-                Only if you join Rankings, the following information is sent to and stored on our server (Google Cloud /
-                Firebase) and shown to other users. If you do not join, none of it is sent.
+                Rankings lets you compare the downloads and growth of your apps with apps of about the same size. Joining is
+                optional: you join on a screen in the App that lists what will be shown. If you do not join, none of the
+                information below is sent.
+              </p>
+              <p>
+                If you join, the following is sent to and stored on our server (Google Cloud / Firebase) and shown to other
+                participants:
               </p>
               <ul>
                 <li>Your nickname</li>
-                <li>The names of the apps you add to Rankings, and their downloads, growth rate and store rating</li>
+                <li>The names, introductions and store links (store app IDs) of the apps you enter</li>
                 <li>
-                  The name, description and visibility of communities you create (private communities are shown only to users who
-                  have the invite code)
+                  The weekly and monthly downloads and growth rate of the apps you enter, with their rank and league name. For
+                  Google Play apps, your device calculates these from the reports read with your Google connection
+                  (devstorage.read_only). For App Store apps, they come from your App Store Connect reports. An app on both
+                  stores is counted as one, with both added together
                 </li>
               </ul>
               <p>
-                Sales and ad-earnings amounts, your store and Google connection details, and apps you did not add are never sent or
-                published. When you leave Rankings, the information you published is removed from Rankings. Community owners can
-                delete their communities. Inappropriate nicknames or community names may be hidden or removed by automatic checks or
-                at our discretion.
+                The lifetime downloads of the apps you enter are sent to our server only to choose the league. They are not
+                stored or shown to anyone. Your top 3 finishes are stored on our server and shown only to you.
+              </p>
+              <p>
+                Sales and ad-earnings amounts, Analytics data, your Google account email address, your store and Google
+                connection details, and apps you did not enter are never sent to or shown in Rankings. We do not use Rankings
+                information for advertising and do not sell it.
+              </p>
+              <p>
+                You can leave Rankings in the App at any time. We then delete from our server your nickname, the apps you
+                entered, your records, and your results for the current and previous periods. Results for older periods are not
+                shown to anyone; to have them deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+                Inappropriate nicknames or introductions may be hidden or removed by automatic checks or at our discretion.
               </p>
 
               <h2>9. Other information</h2>
@@ -402,7 +454,7 @@ export default function BuildDiaryPrivacyPage() {
                   <strong>App Store Connect</strong>: Your App Store Connect API key, Key ID and Issuer ID are stored only on your
                   device (Keychain / Android Keystore) and sent only to Apple. They are never sent to our server. Sales and download
                   reports and customer reviews (review text and reviewer nicknames) are downloaded directly to your device for
-                  display and are not sent to our server.
+                  display and are not sent to our server, except the figures in Section 8 if you join Rankings.
                 </li>
                 <li>
                   <strong>App integrity and anonymous ID</strong>: The App uses Firebase App Check (Play Integrity / App Attest) and
@@ -464,7 +516,7 @@ export default function BuildDiaryPrivacyPage() {
                   </dd>
                 </div>
               </dl>
-              <p className="updated">Effective date / Last updated: December 3, 2026</p>
+              <p className="updated">Effective date: December 3, 2026. Last updated: December 26, 2026</p>
             </div>
           </article>
         </div>

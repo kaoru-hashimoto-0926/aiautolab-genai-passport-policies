@@ -46,12 +46,14 @@ export default function BuildDiaryHomePage() {
               <li><strong>AdMob</strong>: 広告の見込み収益</li>
               <li><strong>Google アナリティクス（Firebase）</strong>: アクティブユーザー、新規ユーザー</li>
             </ul>
+            <p>参加を選ぶと、同じくらいの規模のアプリとダウンロード数・伸び率を比べるランキングも使えます。</p>
             <p>すべて読み取り専用です。Build Diary があなたのアカウントの設定やデータを変えることはありません。</p>
 
             <h2>データの扱い</h2>
             <p>
-              レポートは Google と Apple からあなたの端末に直接読み込み、端末の中だけに保存します。
-              運営者がアプリの数字を受け取ったり保存したりすることはありません。Google の接続では、1 回ログインして読み取りを
+              レポートは Google と Apple からあなたの端末に直接読み込み、端末の中に保存します。
+              任意のランキング機能に参加した場合だけ、登録したアプリのダウンロード数と伸び率を運営者のサーバーに送り、ほかの参加者に表示します。
+              参加しなければ、運営者がアプリの数字を受け取ることはありません。Google の接続では、1 回ログインして読み取りを
               許可していただきます。その許可は、アプリが短時間だけ使える鍵を受け取るためだけに、運営者のサーバーで暗号化して保管します。
               詳しくは<Link href="/apps/build-diary/privacy/">Build Diaryのプライバシーポリシー</Link>をご覧ください。
             </p>
@@ -81,12 +83,15 @@ export default function BuildDiaryHomePage() {
                 <li><strong>AdMob</strong>: estimated ad earnings</li>
                 <li><strong>Google Analytics for Firebase</strong>: active users and new users</li>
               </ul>
+              <p>You can also choose to join Rankings, which compares downloads and growth among apps of about the same size.</p>
               <p>All access is read-only. Build Diary never changes anything in your accounts.</p>
 
               <h2>How your data is handled</h2>
               <p>
-                Your reports are downloaded directly from Google and Apple to your device and stored only on your device. We do
-                not receive or store your app metrics. To connect Google, you sign in with Google once; the permission is
+                Your reports are downloaded directly from Google and Apple to your device and stored there. Only if you
+                choose to join the optional Rankings feature, the downloads and growth of the apps you enter are sent to our
+                server and shown to other participants. If you do not join, we do not receive your app metrics. To
+                connect Google, you sign in with Google once; the permission is
                 encrypted and kept by our server only so that the app can get short-lived access tokens. See the{" "}
                 <Link href="/apps/build-diary/privacy/#english">Privacy Policy</Link> and{" "}
                 <Link href="/apps/build-diary/terms/#english">Terms of Service</Link> for details.

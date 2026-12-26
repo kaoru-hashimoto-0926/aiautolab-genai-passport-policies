@@ -107,12 +107,12 @@ export default function BuildDiaryTermsPage() {
             <h2>第7条（ランキングと投稿内容）</h2>
             <ul>
               <li>
-                ランキングへの参加は任意です。参加した場合、利用者が設定したニックネーム、登録したアプリの名前と
-                ダウンロード数・伸び率・ストアの評価、作成したコミュニティの名前・説明は、他の利用者に公開されます。
+                ランキングへの参加は任意です。参加した場合、利用者が設定したニックネーム、登録したアプリの名前・紹介文・
+                ストアへのリンクと、ダウンロード数・伸び率・順位・リーグ名は、他の参加者に公開されます。
                 公開してよい情報かどうかは、利用者の責任で判断してください。
               </li>
               <li>
-                ニックネーム、コミュニティの名前・説明等（以下「投稿内容」）に、次の内容を含めてはなりません。
+                ニックネーム、アプリの紹介文等（以下「投稿内容」）に、次の内容を含めてはなりません。
                 <ul>
                   <li>他人または他の団体へのなりすまし、運営者や公式を装う表現</li>
                   <li>URL、メールアドレス、電話番号その他の連絡先</li>
@@ -123,7 +123,7 @@ export default function BuildDiaryTermsPage() {
               <li>投稿内容に関する権利・責任は、投稿した利用者に帰属します。</li>
               <li>
                 運営者は、投稿内容が本規約に反する、またはそのおそれがあると判断した場合、事前の通知なく、
-                投稿内容の非表示・削除、コミュニティの削除、ランキングへの参加の停止を行うことができます。
+                投稿内容の非表示・削除、ランキングへの参加の停止を行うことができます。
               </li>
               <li>ランキングの内容は、連携先から取得した数値に基づく参考情報であり、その正確性を保証しません。</li>
             </ul>
@@ -207,7 +207,7 @@ export default function BuildDiaryTermsPage() {
                 </dd>
               </div>
             </dl>
-            <p className="updated">施行日・最終更新日: 2026年12月3日</p>
+            <p className="updated">施行日: 2026年12月3日　最終更新日: 2026年12月26日</p>
 
             {/* ---------------- English ---------------- */}
             <div className="legal-lang-divider" id="english" lang="en">
@@ -287,12 +287,12 @@ export default function BuildDiaryTermsPage() {
               <h2>Article 7 (Rankings and user content)</h2>
               <ul>
                 <li>
-                  Joining Rankings is optional. If you join, your nickname, the names of the apps you add with their downloads,
-                  growth rate and store rating, and the names and descriptions of communities you create are shown to other users.
+                  Joining Rankings is optional. If you join, your nickname, and the names, introductions, store links, downloads,
+                  growth rate, rank and league name of the apps you enter, are shown to other participants.
                   You are responsible for deciding whether this information may be published.
                 </li>
                 <li>
-                  Nicknames, community names, descriptions and similar content (&quot;User Content&quot;) must not include:
+                  Nicknames, app introductions and similar content (&quot;User Content&quot;) must not include:
                   <ul>
                     <li>impersonation of another person or organization, or wording that pretends to be us or an official account</li>
                     <li>URLs, email addresses, phone numbers or other contact details</li>
@@ -302,8 +302,8 @@ export default function BuildDiaryTermsPage() {
                 </li>
                 <li>You retain the rights to, and are responsible for, your User Content.</li>
                 <li>
-                  If we determine that User Content violates or may violate these Terms, we may hide or delete it, delete the
-                  community, or suspend your participation in Rankings without prior notice.
+                  If we determine that User Content violates or may violate these Terms, we may hide or delete it, or
+                  suspend your participation in Rankings without prior notice.
                 </li>
                 <li>Rankings are for reference only, based on figures from connected services, and we do not guarantee their accuracy.</li>
               </ul>
@@ -401,7 +401,7 @@ export default function BuildDiaryTermsPage() {
                   </dd>
                 </div>
               </dl>
-              <p className="updated">Effective date / Last updated: December 3, 2026</p>
+              <p className="updated">Effective date: December 3, 2026. Last updated: December 26, 2026</p>
             </div>
           </article>
         </div>
