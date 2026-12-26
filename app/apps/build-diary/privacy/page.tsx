@@ -172,7 +172,7 @@ export default function BuildDiaryPrivacyPage() {
               <li>
                 <strong>接続の解除</strong>: 本アプリの 設定 &gt; データソース &gt; Google から「接続を解除」を押すと、
                 Google に許可の取り消しを依頼し、サーバーのトークンを削除し、端末に保存した Google Play・AdMob・Firebase のデータを削除します。
-                ランキングに送った情報は、ランキングをやめると削除されます（第 8 条）。
+                ランキングに送った情報は、ランキングをやめると、第 8 条に記載の範囲で削除されます。
               </li>
               <li>
                 <strong>自動削除</strong>: 180 日間使われなかった接続は、Google で取り消したうえでサーバーから削除します。
@@ -383,7 +383,7 @@ export default function BuildDiaryPrivacyPage() {
                 <li>
                   <strong>Disconnect</strong>: In the App, go to Settings &gt; Data sources &gt; Google and tap Disconnect. The
                   App asks Google to revoke the permission, deletes the token from our server, and deletes the Google Play, AdMob
-                  and Firebase data stored on your device. Information sent to Rankings is deleted when you leave Rankings (Section 8).
+                  and Firebase data stored on your device. Information sent to Rankings is deleted when you leave Rankings, to the extent described in Section 8.
                 </li>
                 <li>
                   <strong>Automatic deletion</strong>: If a connection is not used for 180 days, we revoke it with Google and
